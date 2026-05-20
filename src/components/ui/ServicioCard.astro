@@ -1,0 +1,30 @@
+---
+interface Props {
+  titulo: string;
+  descripcion: string;
+  icono: string;
+}
+
+const { titulo, descripcion, icono } = Astro.props;
+
+const iconPaths: Record<string, string> = {
+  'bug': 'M8 2l1.88 1.88 M14.12 3.88l-3 3 M4 13V9a4 4 0 0 1 4-4h4 M8 22v-3 M16 22v-3 M12 18a4 4 0 0 0 0-8v4a4 4 0 0 0 4 4h2 M8 22H6 M16 22h-2',
+  'ban': 'M18.73 18.27A10 10 0 1 1 5.27 3.73 M12 12v.01',
+  'bird': 'M16 7h.01 M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20 M20 21l2-2 M3 3l2 2',
+  'spray-can': 'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z M6 6v4 M18 6v4 M6 16v4 M18 16v4 M10 4v2 M14 4v2',
+};
+---
+
+<article class="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300">
+  <div class="h-32 bg-gradient-to-br from-secondary-turquoise/30 to-secondary-green/20 flex items-center justify-center">
+    <div class="w-16 h-16 rounded-full bg-white/80 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-md">
+      <svg class="w-8 h-8 text-secondary-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d={iconPaths[icono] || iconPaths['spray-can']} />
+      </svg>
+    </div>
+  </div>
+  <div class="p-5">
+    <h3 class="text-lg font-semibold text-accent mb-2 font-heading">{titulo}</h3>
+    <p class="text-neutral text-sm leading-relaxed">{descripcion}</p>
+  </div>
+</article>

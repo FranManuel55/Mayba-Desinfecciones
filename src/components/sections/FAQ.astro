@@ -1,0 +1,19 @@
+---
+import FAQAccordion from '../interactive/FAQAccordion';
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section id="faq" class="py-20 md:py-28 bg-neutral-light/50">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-accent mb-4">
+        Preguntas frecuentes
+      </h2>
+      <p class="text-neutral text-lg">
+        Resolvé tus dudas antes de contactarnos.
+      </p>
+    </div>
+
+    <FAQAccordion faqs={siteConfig.faq} client:visible />
+  </div>
+</section>

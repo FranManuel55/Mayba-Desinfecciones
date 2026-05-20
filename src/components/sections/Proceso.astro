@@ -1,0 +1,33 @@
+---
+import { siteConfig } from '../../data/siteConfig';
+---
+
+<section class="py-20 md:py-28 bg-neutral-light/50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-accent mb-4">
+        ¿Cómo trabajamos?
+      </h2>
+      <p class="text-neutral text-lg max-w-2xl mx-auto">
+        Un proceso simple y transparente, diseñado para tu comodidad.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      {siteConfig.procesos.map((proceso) => (
+        <div class="relative">
+          <div class="text-center">
+            <div class="w-16 h-16 mx-auto mb-6 bg-secondary-yellow rounded-full flex items-center justify-center">
+              <span class="text-2xl font-heading font-bold text-accent">{proceso.paso}</span>
+            </div>
+            <h3 class="text-lg font-semibold text-accent mb-2 font-heading">{proceso.titulo}</h3>
+            <p class="text-neutral text-sm">{proceso.descripcion}</p>
+          </div>
+          {proceso.paso < 4 && (
+            <div class="hidden lg:block absolute top-8 left-[60%] w-[80%] border-t-2 border-dashed border-secondary-turquoise/40"></div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

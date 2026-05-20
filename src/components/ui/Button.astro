@@ -1,0 +1,38 @@
+---
+import { getWhatsAppUrl } from '../../data/siteConfig';
+
+interface Props {
+  variante?: 'primario' | 'secundario';
+  tamano?: 'sm' | 'md' | 'lg';
+  mensaje?: string;
+  class?: string;
+}
+
+const {
+  variante = 'primario',
+  tamano = 'md',
+  mensaje = 'Hola! Vi su web y me gustaría solicitar un presupuesto.',
+  class: className = '',
+} = Astro.props;
+
+const url = getWhatsAppUrl(mensaje);
+
+const baseClasses = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-secondary-yellow';
+
+const tamanoClasses = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg',
+};
+
+const varianteClasses = {
+  primario: 'bg-accent text-white hover:bg-neutral/80 focus:ring-accent',
+  secundario: 'bg-secondary-green text-white hover:bg-secondary-green/90 focus:ring-secondary-green',
+};
+
+const classes = `${baseClasses} ${tamanoClasses[tamano]} ${varianteClasses[variante]} ${className}`;
+---
+
+<a href={url} class={classes} target="_blank" rel="noopener noreferrer">
+  <slot />
+</a>

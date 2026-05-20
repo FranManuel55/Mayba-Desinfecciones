@@ -1,11 +1,36 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import FloatingWhatsApp from '../components/layout/FloatingWhatsApp.astro';
+import BackToTop from '../components/layout/BackToTop.astro';
+import Hero from '../components/sections/Hero.astro';
+import Beneficios from '../components/sections/Beneficios.astro';
+import Servicios from '../components/sections/Servicios.astro';
+import Nosotros from '../components/sections/Nosotros.astro';
+import Galeria from '../components/sections/Galeria.astro';
+import Proceso from '../components/sections/Proceso.astro';
+import Resenas from '../components/sections/Resenas.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CTA from '../components/sections/CTA.astro';
+import Contacto from '../components/sections/Contacto.astro';
 ---
 
 <Layout>
-	<Welcome />
+  <Navbar />
+  <main>
+    <Hero />
+    <Beneficios />
+    <Servicios />
+    <Nosotros />
+    <Galeria />
+    <Proceso />
+    <Resenas />
+    <FAQ />
+    <CTA />
+    <Contacto />
+  </main>
+  <Footer />
+  <FloatingWhatsApp />
+  <BackToTop />
 </Layout>

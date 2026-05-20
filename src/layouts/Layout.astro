@@ -1,23 +1,111 @@
+---
+import '@fontsource-variable/outfit';
+import '@fontsource-variable/inter';
+import '../styles/globals.css';
+import { siteConfig } from '../data/siteConfig';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${siteConfig.name} | Control de Plagas Profesional`,
+  description = siteConfig.description,
+} = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: siteConfig.name,
+  description: siteConfig.description,
+  email: siteConfig.email,
+  url: 'https://mayba-desinfecciones.com',
+  telephone: siteConfig.whatsapp.number,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Mendoza',
+    addressRegion: 'Mendoza',
+    addressCountry: 'AR',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: -32.8894,
+    longitude: -68.8458,
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '08:00',
+    closes: '19:00',
+  },
+  priceRange: '$$',
+  image: '/og-image.jpg',
+};
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: siteConfig.faq.map((item) => ({
+    '@type': 'Question',
+    name: item.pregunta,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.respuesta,
+    },
+  })),
+};
+---
+
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+
+    <link rel="canonical" href="https://mayba-desinfecciones.com" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mayba-desinfecciones.com" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:locale" content="es_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/ico" href="/favicon.ico" />
+
+    <script is:inline define:vars={{ siteConfig }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtm() { dataLayer.push(arguments); }
+      gtm('js', new Date());
+    </script>
+
+    <fragment set:html={`<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>`} />
+    <fragment set:html={`<script type="application/ld+json">${JSON.stringify(faqJsonLd)}</script>`} />
+  </head>
+  <body class="antialiased">
+    <slot />
+
+    <!-- Google Tag Manager (noscript fallback) -->
+    <!-- PLACEHOLDER: GTM container -->
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+  html {
+    font-family: var(--font-body);
+    background: #ffffff;
+    color: #19171a;
+  }
 </style>

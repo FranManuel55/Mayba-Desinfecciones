@@ -1,0 +1,27 @@
+---
+import { siteConfig } from '../../data/siteConfig';
+import BeneficioCard from '../ui/BeneficioCard.astro';
+---
+
+<section class="py-20 md:py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-heading font-bold text-accent mb-4">
+        ¿Por qué elegirnos?
+      </h2>
+      <p class="text-neutral text-lg max-w-2xl mx-auto">
+        Somos profesionales comprometidos con tu tranquilidad y la seguridad de tu espacio.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {siteConfig.beneficios.map((beneficio) => (
+        <BeneficioCard
+          titulo={beneficio.titulo}
+          descripcion={beneficio.descripcion}
+          icono={beneficio.icono}
+        />
+      ))}
+    </div>
+  </div>
+</section>
