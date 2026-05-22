@@ -1,0 +1,69 @@
+---
+import { siteConfig } from '../../data/siteConfig';
+import Icon from '../ui/Icon.astro';
+---
+
+<section id="sectores" class="relative py-8 md:py-12 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-white via-neutral-50 to-white"></div>
+  <div class="absolute inset-0 grid-pattern opacity-[0.45]"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-secondary-turquoise/30 to-transparent"></div>
+  <div class="absolute -top-32 right-1/4 w-[28rem] h-[28rem] rounded-full bg-secondary-green/10 blur-3xl"></div>
+  <div class="absolute bottom-0 -left-32 w-[24rem] h-[24rem] rounded-full bg-secondary-turquoise/10 blur-3xl"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid md:grid-cols-2 gap-12 md:gap-16 items-end mb-12 md:mb-16">
+      <div class="reveal">
+        <span class="eyebrow">A quiénes atendemos</span>
+        <h2 class="heading-display text-3xl md:text-5xl mt-4 mb-5">
+          Cada espacio merece la <span class="text-gradient-cool">protección correcta</span>.
+        </h2>
+      </div>
+      <div class="reveal" style="--reveal-delay: 100ms;">
+        <p class="text-neutral text-lg leading-relaxed">
+          Trabajamos con hogares, industrias, instituciones y todo tipo de espacios comerciales. Cada sector requiere un protocolo distinto — y tenemos experiencia comprobada en todos.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      {siteConfig.sectores.map((sector, i) => (
+        <div
+          class="reveal group relative bg-white hover:bg-white border border-neutral-light/80 hover:border-secondary-green/40 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 overflow-hidden shadow-soft hover:shadow-lifted"
+          style={`--reveal-delay: ${i * 80}ms;`}
+        >
+          <div class="absolute -top-12 -right-12 w-32 h-32 rounded-full bg-secondary-green/10 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          <div class="relative flex items-start gap-4">
+            <span class="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-secondary-green/15 to-secondary-turquoise/10 border border-secondary-green/20 grid place-items-center group-hover:scale-110 transition-transform">
+              <Icon name={sector.icono} class="w-6 h-6 text-secondary-green" strokeWidth={1.8} />
+            </span>
+            <div>
+              <h3 class="text-lg font-heading font-semibold text-accent mb-1">{sector.titulo}</h3>
+              <p class="text-neutral text-sm leading-relaxed">{sector.descripcion}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 md:mt-10 pt-6 border-t border-neutral-light reveal">
+      <div class="flex flex-col md:flex-row md:items-center gap-6 justify-between">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-secondary-turquoise/15 grid place-items-center">
+            <Icon name="map-pin" class="w-5 h-5 text-secondary-turquoise" strokeWidth={2} />
+          </span>
+          <p class="text-neutral">
+            <span class="text-accent font-semibold">Cobertura en Mendoza:</span>
+            llegamos a toda la provincia y alrededores
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          {siteConfig.zonasCobertura.map((zona) => (
+            <span class="inline-flex items-center text-xs px-3 py-1.5 rounded-full bg-neutral-50 border border-neutral-light text-neutral hover:bg-white hover:border-secondary-green/30 transition-colors">
+              {zona}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

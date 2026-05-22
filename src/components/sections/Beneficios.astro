@@ -1,27 +1,63 @@
 ---
 import { siteConfig } from '../../data/siteConfig';
-import BeneficioCard from '../ui/BeneficioCard.astro';
+import Icon from '../ui/Icon.astro';
+
+const accents = [
+  { bg: 'from-secondary-green to-secondary-green-dark', iconBg: 'bg-secondary-green/12', iconText: 'text-secondary-green', border: 'border-secondary-green/15', ring: 'ring-secondary-green/10' },
+  { bg: 'from-secondary-turquoise to-secondary-turquoise-dark', iconBg: 'bg-secondary-turquoise/15', iconText: 'text-secondary-turquoise-dark', border: 'border-secondary-turquoise/15', ring: 'ring-secondary-turquoise/10' },
+  { bg: 'from-secondary-yellow to-secondary-yellow-dark', iconBg: 'bg-secondary-yellow/20', iconText: 'text-accent', border: 'border-secondary-yellow/20', ring: 'ring-secondary-yellow/10' },
+  { bg: 'from-secondary-green-light to-secondary-green', iconBg: 'bg-secondary-green/12', iconText: 'text-secondary-green', border: 'border-secondary-green/15', ring: 'ring-secondary-green/10' },
+];
 ---
 
-<section class="py-20 md:py-28 bg-white">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold text-accent mb-4">
-        ¿Por qué elegirnos?
+<section class="relative py-8 md:py-12 overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-b from-white via-neutral-50/80 to-white"></div>
+  <div class="absolute inset-0 dot-pattern opacity-[0.25] [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_75%)]"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-px bg-gradient-to-r from-transparent via-secondary-green/20 to-transparent"></div>
+
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-10 md:mb-12 reveal">
+      <span class="eyebrow justify-center">Por qué elegirnos</span>
+      <h2 class="heading-display text-3xl md:text-5xl mt-4 mb-4">
+        El estándar más alto en <span class="text-gradient-cool">control de plagas</span>.
       </h2>
-      <p class="text-neutral text-lg max-w-2xl mx-auto">
-        Somos profesionales comprometidos con tu tranquilidad y la seguridad de tu espacio.
+      <p class="text-neutral text-lg leading-relaxed">
+        Combinamos experiencia, productos certificados y un enfoque profesional para garantizar la tranquilidad de cada cliente.
       </p>
     </div>
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      {siteConfig.beneficios.map((beneficio) => (
-        <BeneficioCard
-          titulo={beneficio.titulo}
-          descripcion={beneficio.descripcion}
-          icono={beneficio.icono}
-        />
-      ))}
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+      {siteConfig.beneficios.map((beneficio, i) => {
+        const a = accents[i % accents.length];
+        return (
+          <div
+            class={`reveal group relative bg-white rounded-2xl p-6 border ${a.border} transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lifted overflow-hidden`}
+            style={`--reveal-delay: ${i * 100}ms;`}
+          >
+            {/* Top accent line */}
+            <div class={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${a.bg} opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-t-2xl`}></div>
+
+            {/* Hover glow */}
+            <div class={`absolute -top-16 -right-16 w-40 h-40 rounded-full ${a.iconBg} blur-3xl opacity-0 group-hover:opacity-60 transition-opacity duration-500`}></div>
+
+            <div class="relative">
+              {/* Icon */}
+              <div class={`relative w-14 h-14 rounded-2xl ${a.iconBg} grid place-items-center mb-5 ring-1 ${a.ring} transition-all duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+                <Icon name={beneficio.icono} class={`w-6 h-6 ${a.iconText}`} strokeWidth={1.8} />
+                <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-secondary-yellow ring-2 ring-white opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+              </div>
+
+              {/* Number indicator */}
+              <span class="absolute top-0 right-0 text-[3.5rem] font-heading font-bold text-accent/[0.03] leading-none select-none">
+                0{i + 1}
+              </span>
+
+              <h3 class="text-lg font-heading font-semibold text-accent mb-2">{beneficio.titulo}</h3>
+              <p class="text-neutral text-sm leading-relaxed">{beneficio.descripcion}</p>
+            </div>
+          </div>
+        );
+      })}
     </div>
   </div>
 </section>

@@ -8,30 +8,44 @@ export const siteConfig = {
   email: 'mayba.desinfecciones@gmail.com',
   instagram: 'https://www.instagram.com/mayba_desinfecciones',
   facebook: 'https://www.facebook.com/mayba.desinfecciones/',
+  ubicacion: {
+    ciudad: 'Mendoza',
+    provincia: 'Mendoza',
+    pais: 'Argentina',
+    horario: 'Lun a Sáb · 08:00 – 19:00',
+  },
   servicios: [
     {
       slug: 'control-plagas',
       titulo: 'Control de Plagas',
-      descripcion: 'Eliminación efectiva de insectos y artrópodos con productos seguros y certificados.',
+      descripcion: 'Eliminación efectiva de cucarachas, hormigas, arañas y otros insectos con productos seguros y certificados.',
       icono: 'bug',
+      incluye: ['Diagnóstico in situ', 'Tratamiento focalizado', 'Productos de baja toxicidad'],
+      color: 'green',
     },
     {
       slug: 'desratizacion',
       titulo: 'Desratización',
-      descripcion: 'Sistemas de control integral para ratas y ratones en entornos residenciales e industriales.',
-      icono: 'ban',
+      descripcion: 'Sistema integral de control de ratas y ratones en entornos residenciales, comerciales e industriales.',
+      icono: 'rodent',
+      incluye: ['Cebaderos de seguridad', 'Mapeo de focos', 'Monitoreo permanente'],
+      color: 'turquoise',
     },
     {
       slug: 'control-aves',
       titulo: 'Control de Aves',
-      descripcion: 'Soluciones humanas y eficientes para el manejo de aves no deseadas.',
+      descripcion: 'Soluciones humanitarias y eficientes para el manejo de palomas y otras aves no deseadas.',
       icono: 'bird',
+      incluye: ['Púas y redes', 'Repelente ultrasónico', 'Limpieza y sanitización'],
+      color: 'yellow',
     },
     {
       slug: 'desmonte',
-      titulo: 'Desmonte',
-      descripcion: 'Limpieza y desinfección profunda de espacios contaminados.',
+      titulo: 'Desmonte y Limpieza',
+      descripcion: 'Limpieza profunda y desinfección de espacios contaminados, baldíos y zonas inutilizadas.',
       icono: 'spray-can',
+      incluye: ['Retiro de residuos', 'Desinfección total', 'Acondicionamiento final'],
+      color: 'green',
     },
   ],
   beneficios: [
@@ -56,27 +70,73 @@ export const siteConfig = {
       icono: 'map-pin',
     },
   ],
+  sectores: [
+    {
+      titulo: 'Hogares y countries',
+      descripcion: 'Casas, departamentos y casas de fin de semana.',
+      icono: 'home',
+    },
+    {
+      titulo: 'Oficinas y comercios',
+      descripcion: 'Locales, estudios, consultorios y showrooms.',
+      icono: 'briefcase',
+    },
+    {
+      titulo: 'Gastronomía y hoteles',
+      descripcion: 'Cocinas, depósitos de alimentos y áreas comunes.',
+      icono: 'utensils',
+    },
+    {
+      titulo: 'Industria y galpones',
+      descripcion: 'Plantas, depósitos, fincas y galpones de gran porte.',
+      icono: 'factory',
+    },
+    {
+      titulo: 'Instituciones',
+      descripcion: 'Colegios, geriátricos, clubes y edificios públicos.',
+      icono: 'building',
+    },
+    {
+      titulo: 'Espacios rurales',
+      descripcion: 'Fincas, viñedos, quintas y propiedades rurales.',
+      icono: 'leaf',
+    },
+  ],
+  zonasCobertura: [
+    'Capital', 'Godoy Cruz', 'Guaymallén', 'Las Heras',
+    'Maipú', 'Luján de Cuyo', 'Lavalle', 'Tunuyán',
+  ],
   procesos: [
     {
       paso: 1,
       titulo: 'Contactanos',
       descripcion: 'Escribinos por WhatsApp o email y contanos sobre tu situación.',
+      icono: 'message',
     },
     {
       paso: 2,
       titulo: 'Evaluamos',
-      descripcion: 'Analizamos el problema y te pasamos un presupuesto detallado.',
+      descripcion: 'Analizamos el problema y te enviamos un presupuesto detallado, sin cargo.',
+      icono: 'clipboard',
     },
     {
       paso: 3,
       titulo: 'Ejecutamos',
       descripcion: 'Realizamos el tratamiento con equipos y productos profesionales.',
+      icono: 'spray',
     },
     {
       paso: 4,
       titulo: 'Seguimiento',
-      descripcion: 'Te acompañamos post-tratamiento para garantizar resultados.',
+      descripcion: 'Te acompañamos post-tratamiento para garantizar resultados duraderos.',
+      icono: 'check-circle',
     },
+  ],
+  estadisticas: [
+    { numero: '+500', etiqueta: 'Clientes satisfechos' },
+    { numero: '5', etiqueta: 'Años de experiencia', sufijo: ' años' },
+    { numero: '100', etiqueta: 'Resultados garantizados', sufijo: '%' },
+    { numero: '24h', etiqueta: 'Respuesta promedio' },
   ],
   faq: [
     {
@@ -89,11 +149,11 @@ export const siteConfig = {
     },
     {
       pregunta: '¿Hacen servicio en zonas rurales o casas de fin de semana?',
-      respuesta: 'Sí. Tenemos experiencia en会去fin de semana, quintas, countries y propiedades rurales. Coordinamos la visita según tu disponibilidad.',
+      respuesta: 'Sí. Tenemos experiencia en casas de fin de semana, quintas, countries y propiedades rurales. Coordinamos la visita según tu disponibilidad.',
     },
     {
       pregunta: '¿Necesito preparar algo antes del tratamiento?',
-      respuesta: 'Te recomendamos despejar las áreas afectadas, cerrar alimentos y, si es posible, ausentarte durante el procedimento. Te informamos todos los detalles al coordinar.',
+      respuesta: 'Te recomendamos despejar las áreas afectadas, cerrar alimentos y, si es posible, ausentarte durante el procedimiento. Te informamos todos los detalles al coordinar.',
     },
     {
       pregunta: '¿Ofrecen garantía?',
@@ -124,7 +184,7 @@ export const siteConfig = {
       ubicacion: 'Maipú',
       rating: 5,
       fecha: 'Hace 3 semanas',
-      texto: 'Muy contenta con el servicio. El técnicos fue muy amable y nos explicó todo el proceso. Sin duda volvería a contratarlos.',
+      texto: 'Muy contenta con el servicio. El técnico fue muy amable y nos explicó todo el proceso. Sin duda volvería a contratarlos.',
     },
     {
       nombre: 'Javier Pérez',
@@ -145,7 +205,7 @@ export const siteConfig = {
       ubicacion: 'Luján de Cuyo',
       rating: 5,
       fecha: 'Hace 5 días',
-      texto: 'Excelente atención y resultados. El presupuestos fue claro y sin sorpresas. Ya los recomiendo a todos mis vecinos.',
+      texto: 'Excelente atención y resultados. El presupuesto fue claro y sin sorpresas. Ya los recomiendo a todos mis vecinos.',
     },
   ],
 };

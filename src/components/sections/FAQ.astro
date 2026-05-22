@@ -1,19 +1,49 @@
 ---
 import FAQAccordion from '../interactive/FAQAccordion';
-import { siteConfig } from '../../data/siteConfig';
+import Icon from '../ui/Icon.astro';
+import { siteConfig, getWhatsAppUrl } from '../../data/siteConfig';
+
+const whatsappUrl = getWhatsAppUrl('Hola! Tengo una consulta sobre sus servicios.');
 ---
 
-<section id="faq" class="py-20 md:py-28 bg-neutral-light/50">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-heading font-bold text-accent mb-4">
-        Preguntas frecuentes
-      </h2>
-      <p class="text-neutral text-lg">
-        Resolvé tus dudas antes de contactarnos.
-      </p>
-    </div>
+<section id="faq" class="relative py-8 md:py-12 bg-white overflow-hidden">
+  <div class="absolute top-0 left-0 w-72 h-72 rounded-full bg-secondary-turquoise/10 blur-3xl"></div>
+  <div class="absolute bottom-0 right-0 w-72 h-72 rounded-full bg-secondary-yellow/10 blur-3xl"></div>
 
-    <FAQAccordion faqs={siteConfig.faq} client:visible />
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28 reveal">
+        <span class="eyebrow">Preguntas frecuentes</span>
+        <h2 class="heading-display text-3xl md:text-4xl mt-4 mb-5">
+          Resolvemos tus <span class="text-gradient-cool">dudas</span>.
+        </h2>
+        <p class="text-neutral leading-relaxed mb-8">
+          Las consultas más comunes sobre nuestros tratamientos, productos y forma de trabajo.
+        </p>
+
+        <div class="surface-card p-6">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-10 h-10 rounded-full bg-secondary-green/10 grid place-items-center">
+              <Icon name="message" class="w-5 h-5 text-secondary-green" />
+            </span>
+            <p class="font-heading font-semibold text-accent">¿No encontraste tu respuesta?</p>
+          </div>
+          <p class="text-neutral text-sm mb-5">Escribinos por WhatsApp y te respondemos a la brevedad.</p>
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-secondary-green text-white px-5 py-3 rounded-full text-sm font-semibold hover:bg-secondary-green-dark transition-colors w-full justify-center"
+          >
+            <Icon name="whatsapp" class="w-4 h-4" />
+            Hablar con un asesor
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 reveal" style="--reveal-delay: 100ms;">
+        <FAQAccordion faqs={siteConfig.faq} client:visible />
+      </div>
+    </div>
   </div>
 </section>

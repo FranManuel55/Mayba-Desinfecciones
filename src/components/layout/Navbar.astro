@@ -1,26 +1,62 @@
 ---
-import { getWhatsAppUrl } from '../../data/siteConfig';
+import { siteConfig, getWhatsAppUrl } from '../../data/siteConfig';
+import BrandMark from '../ui/BrandMark.astro';
+import Icon from '../ui/Icon.astro';
 
 const whatsappUrl = getWhatsAppUrl('Hola! Vi su web y me gustaría solicitar un presupuesto.');
+
+const navLinks = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#sectores', label: 'Sectores' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#galeria', label: 'Galería' },
+  { href: '#faq', label: 'Preguntas' },
+  { href: '#contacto', label: 'Contacto' },
+];
 ---
 
-<nav class="fixed top-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-sm border-b border-neutral-light">
+<div class="hidden md:block bg-accent text-white/80 text-xs">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-6">
+    <div class="flex items-center gap-5">
+      <span class="inline-flex items-center gap-2">
+        <Icon name="clock" class="w-3.5 h-3.5 text-secondary-yellow" />
+        {siteConfig.ubicacion.horario}
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <Icon name="map-pin" class="w-3.5 h-3.5 text-secondary-turquoise" />
+        {siteConfig.ubicacion.ciudad}, {siteConfig.ubicacion.provincia}
+      </span>
+    </div>
+    <div class="flex items-center gap-5">
+      <a href={`mailto:${siteConfig.email}`} class="inline-flex items-center gap-2 hover:text-white transition-colors">
+        <Icon name="mail" class="w-3.5 h-3.5" />
+        {siteConfig.email}
+      </a>
+      <span class="text-white/30">|</span>
+      <a href={siteConfig.instagram} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="Instagram">
+        <Icon name="instagram" class="w-3.5 h-3.5" />
+      </a>
+      <a href={siteConfig.facebook} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors" aria-label="Facebook">
+        <Icon name="facebook" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+  </div>
+</div>
+
+<nav id="site-nav" class="sticky top-0 z-40 transition-all duration-300 bg-white/85 backdrop-blur-md border-b border-transparent">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex items-center justify-between h-16 md:h-20">
-      <a href="/" class="flex items-center gap-2">
-        <!-- PLACEHOLDER: Logo -->
-        <div class="w-10 h-10 bg-gradient-to-br from-secondary-turquoise to-secondary-green rounded-lg flex items-center justify-center">
-          <span class="text-white font-bold text-lg">M</span>
-        </div>
-        <span class="font-heading font-semibold text-lg text-accent hidden sm:block">Mayba</span>
-      </a>
+      <BrandMark />
 
-      <div class="hidden md:flex items-center gap-8">
-        <a href="#servicios" class="text-neutral hover:text-accent transition-colors text-sm font-medium">Servicios</a>
-        <a href="#nosotros" class="text-neutral hover:text-accent transition-colors text-sm font-medium">Nosotros</a>
-        <a href="#galeria" class="text-neutral hover:text-accent transition-colors text-sm font-medium">Galería</a>
-        <a href="#faq" class="text-neutral hover:text-accent transition-colors text-sm font-medium">Preguntas</a>
-        <a href="#contacto" class="text-neutral hover:text-accent transition-colors text-sm font-medium">Contacto</a>
+      <div class="hidden lg:flex items-center gap-1">
+        {navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="relative text-sm font-medium text-accent/80 hover:text-accent transition-colors px-3 py-2 rounded-lg hover:bg-neutral-light/60"
+          >
+            {link.label}
+          </a>
+        ))}
       </div>
 
       <div class="flex items-center gap-3">
@@ -28,45 +64,77 @@ const whatsappUrl = getWhatsAppUrl('Hola! Vi su web y me gustaría solicitar un 
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-neutral transition-colors"
+          class="inline-flex items-center gap-2 bg-secondary-green text-white px-4 md:px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-secondary-green-dark transition-all duration-200 shadow-glow-green hover:scale-[1.03]"
         >
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          <span class="hidden sm:inline">WhatsApp</span>
+          <Icon name="whatsapp" class="w-4 h-4" />
+          <span class="hidden sm:inline">Presupuesto gratis</span>
+          <span class="sm:hidden">WhatsApp</span>
         </a>
 
-        <button id="menu-toggle" class="md:hidden p-2 text-accent" aria-label="Abrir menú">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        <button id="menu-toggle" class="lg:hidden p-2 text-accent rounded-lg hover:bg-neutral-light/60 transition-colors" aria-label="Abrir menú" aria-expanded="false">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="hidden w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
       </div>
     </div>
   </div>
 
-  <div id="mobile-menu" class="hidden md:hidden border-t border-neutral-light">
-    <div class="px-4 py-4 space-y-3 bg-white">
-      <a href="#servicios" class="block text-neutral hover:text-accent transition-colors py-2">Servicios</a>
-      <a href="#nosotros" class="block text-neutral hover:text-accent transition-colors py-2">Nosotros</a>
-      <a href="#galeria" class="block text-neutral hover:text-accent transition-colors py-2">Galería</a>
-      <a href="#faq" class="block text-neutral hover:text-accent transition-colors py-2">Preguntas</a>
-      <a href="#contacto" class="block text-neutral hover:text-accent transition-colors py-2">Contacto</a>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-light/80 bg-white">
+    <div class="px-4 py-5 space-y-1">
+      {navLinks.map((link) => (
+        <a href={link.href} class="block px-3 py-3 text-accent font-medium rounded-lg hover:bg-neutral-light/60 transition-colors">
+          {link.label}
+        </a>
+      ))}
+      <div class="pt-4 mt-2 border-t border-neutral-light/80 flex justify-center">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-secondary-green text-white font-semibold text-sm">
+          <Icon name="whatsapp" class="w-4 h-4" />
+          WhatsApp
+        </a>
+      </div>
     </div>
   </div>
 </nav>
 
 <script>
+  const nav = document.getElementById('site-nav');
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const updateScrollState = () => {
+    if (!nav) return;
+    if (window.scrollY > 8) {
+      nav.classList.add('shadow-[0_8px_24px_rgba(25,23,26,0.08)]', 'bg-white/95', 'border-neutral-light');
+      nav.classList.remove('bg-white/85');
+    } else {
+      nav.classList.remove('shadow-[0_8px_24px_rgba(25,23,26,0.08)]', 'bg-white/95', 'border-neutral-light');
+      nav.classList.add('bg-white/85');
+    }
+  };
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  updateScrollState();
 
   toggle?.addEventListener('click', () => {
     menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
   });
 
-  menu?.querySelectorAll('a').forEach(link => {
+  menu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       menu?.classList.add('hidden');
+      iconOpen?.classList.remove('hidden');
+      iconClose?.classList.add('hidden');
+      toggle?.setAttribute('aria-expanded', 'false');
     });
   });
 </script>
